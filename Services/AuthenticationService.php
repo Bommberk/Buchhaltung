@@ -52,9 +52,8 @@ class Authenticate
             } else {
                 $this->notifications->errorMessage("Wrong Password.");
             }
-        } else {
-            $this->notifications->errorMessage("Username not found.");
-            $this->addUser();
+        }else{
+            $this->notifications->errorMessage("Username or password is incorrect.");
         }
     }
 
@@ -78,23 +77,17 @@ class Authenticate
         return isset($_COOKIE["loggedin"]) && $_COOKIE["loggedin"] === "true";
     }
 
-    private function addUser()
+    private function addUser(string $username, string $password)
     {
-        $password = $_POST['password'];
         $password = password_hash($password, PASSWORD_BCRYPT);
-        $username = $_POST['username'];
-        $email = "jim.s.mohncke@gmail.com";
         $id = $this->functions->getUuidv4();
-        $token = "testtoken123";
         $role = "user"; // Set a default role for new users
         try{
-            $sql = "INSERT INTO `".self::TABLE_NAME."` (id, username, password,email,api_key,role) VALUES (:id, :username, :password, :email, :api_key, :role)";
+            $sql = "INSERT INTO `".self::TABLE_NAME."` (id, username, password, role) VALUES (:id, :username, :password, :role)";
             $stmt = $this->conn->prepare($sql);
             $stmt->bindParam(':id', $id);
             $stmt->bindParam(':username', $username);
             $stmt->bindParam(':password', $password);
-            $stmt->bindParam(':email', $email);
-            $stmt->bindParam(':api_key', $token);
             $stmt->bindParam(':role', $role);
             $stmt->execute();
         }catch(\Exception $e){

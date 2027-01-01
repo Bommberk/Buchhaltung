@@ -9,5 +9,6 @@ return [
             'database' => 'accounting',
         ],
     ],
+    'base-directory' => '',
         
 ];

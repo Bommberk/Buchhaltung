@@ -9,4 +9,5 @@ return [
             'database' => 'accounting',
         ],
     ],
+    'base-directory' => 'Buchhaltung',
 ];

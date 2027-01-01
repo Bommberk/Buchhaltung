@@ -14,6 +14,10 @@ if (!isset($routes[$route])) {
     exit;
 }
 
+// require header
+require_once __DIR__ . '/view/header.php';
+
+// Require Controller
 $controllerName = $routes[$route][0];
 $actionName = $routes[$route][1];
 
