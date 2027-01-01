@@ -3,7 +3,7 @@
 namespace Accounting\Controller;
 
 class RegistrationController {
-    public function registerAction() {
+    public function indexAction() {
         // Implement registration logic here
     }
 }

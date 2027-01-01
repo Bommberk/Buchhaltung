@@ -8,10 +8,7 @@
 </head>
 <body>
     <?php
-        require_once __DIR__ . '/../Controller/LoginController.php';
-        use Accounting\Controller\LoginController;
-        $loginController = new LoginController();
-        $loginController->loginAction();
+        require_once __DIR__ . '/../autoload.php';
     ?>
 
     <form method="POST">

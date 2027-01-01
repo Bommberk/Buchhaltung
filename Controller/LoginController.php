@@ -3,7 +3,8 @@
 namespace Accounting\Controller;
 
 class LoginController {
-    public function loginAction() {
+    public function indexAction() {
+        echo "LoginController indexAction called";
         // Implement login logic here
     }
 }

@@ -6,7 +6,7 @@ return [
             'host' => 'localhost',
             'username' => 'jimssqluser',
             'password' => 'hgP4~8a11?',
-            'database' => 'buchhaltung',
+            'database' => 'accounting',
         ],
     ],
         
