@@ -2,7 +2,7 @@
 
 namespace Accounting\Service;
 
-class Notifications
+class NotificationService
 {
     public function successMessage(string $message)
     {

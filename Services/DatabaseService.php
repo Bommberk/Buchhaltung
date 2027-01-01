@@ -5,15 +5,15 @@ namespace Accounting\Service;
 use PDO;
 use Accounting\Config\GlobalConfig;
 
-class Database
+class DatabaseService
 {
     protected GlobalConfig $globalConfig;
-    protected Notifications $notifications;
+    protected NotificationService $notifications;
 
     public function __construct()
     {
         $this->globalConfig = new GlobalConfig();
-        $this->notifications = new Notifications();
+        $this->notifications = new NotificationService();
     }
 
     public function sqlConnect()

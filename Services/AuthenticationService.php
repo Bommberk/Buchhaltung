@@ -2,26 +2,28 @@
 
 namespace Accounting\Service;
 
+require_once __DIR__ . '/../Services/DatabaseService.php';
+require_once __DIR__ . '/../Services/FunctionsService.php';
 use PDO;
 
 /**
  * Class handling user authentication.
  */
-class Authenticate
+class AuthenticationService
 {
     const TABLE_NAME = "user";
 
     private PDO $conn;
-    private Notifications $notifications;
-    private Database $database;
-    private Functions $functions;
+    private NotificationService $notifications;
+    private DatabaseService $databaseService;
+    private FunctionsService $functionService;
 
     public function __construct()
     {
-        $this->database = new Database();
-        $this->conn = $this->database->sqlConnect();
-        $this->notifications = new Notifications();
-        $this->functions = new Functions();
+        $this->databaseService = new DatabaseService();
+        $this->conn = $this->databaseService->sqlConnect();
+        $this->notifications = new NotificationService();
+        $this->functionService = new FunctionsService();
     }
     
     /**
@@ -29,9 +31,9 @@ class Authenticate
      *
      * @param string $username The username of the user.
      * @param string $password The password of the user.
-     * @return void
+     * @return array{success: bool, message?: string}
      */
-    public function login(string $username, string $password)
+    public function login(string $username, string $password): array
     {
         try{
             $sql = "SELECT * FROM `".self::TABLE_NAME."` WHERE username = :username";
@@ -41,6 +43,7 @@ class Authenticate
             $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }catch(\Exception $e){
             $this->notifications->errorMessage("<strong>An error occurred during login.</strong><br>".$e->getMessage());
+            return ["success" => false, "message" => "An error occurred during login."];
         }
         
         if(!empty($result)){
@@ -48,12 +51,13 @@ class Authenticate
                 setcookie("loggedin", "true", time() + (86400 * 30), "/"); // 86400 = 1 day
                 setcookie("currentUser", $result[0]['id'], time() + (86400 * 30), "/"); // 86400 = 1 day
                 $this->notifications->successMessage("Login successful!");
-                header("Location: ../");
+                return ["success" => true];
             } else {
-                $this->notifications->errorMessage("Wrong Password.");
+                return ["success" => false, "message" => "Wrong password."];
             }
         }else{
             $this->notifications->errorMessage("Username or password is incorrect.");
+            return ["success" => false, "message" => "Username or password is incorrect."];
         }
     }
 
@@ -80,7 +84,7 @@ class Authenticate
     private function addUser(string $username, string $password)
     {
         $password = password_hash($password, PASSWORD_BCRYPT);
-        $id = $this->functions->getUuidv4();
+        $id = $this->functionService->getUuidv4();
         $role = "user"; // Set a default role for new users
         try{
             $sql = "INSERT INTO `".self::TABLE_NAME."` (id, username, password, role) VALUES (:id, :username, :password, :role)";

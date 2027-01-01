@@ -1,6 +1,4 @@
 <?php
-    require_once __DIR__ . '/../config/config.php';
-    $config = (new \Accounting\Config\GlobalConfig())->get();
     $base = '/' . $config["base-directory"] . '/';
 ?>
 

@@ -14,8 +14,16 @@ if (!isset($routes[$route])) {
     exit;
 }
 
+
+// Load configuration
+require_once __DIR__ . '/config/config.php';
+$config = (new \Accounting\Config\GlobalConfig())->get();
+
 // require header
 require_once __DIR__ . '/view/header.php';
+
+// require notifications service
+require_once __DIR__ . '/Services/NotificationService.php';
 
 // Require Controller
 $controllerName = $routes[$route][0];
