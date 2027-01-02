@@ -33,4 +33,12 @@ class LoginController {
 
         }
     }
+
+    public function logoutAction()
+    {
+        $auth = new AuthenticationService();
+        $auth->logout();
+        header("Location: ../login");
+        exit;
+    }
 }
