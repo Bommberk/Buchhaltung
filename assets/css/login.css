@@ -1,0 +1,9 @@
+.login-page {
+    --auth-accent: #2f7057;
+    --auth-accent-dark: #245b45;
+    background-image: radial-gradient(ellipse at 50% 0, #e5f1e8 0, var(--page-background) 62%);
+}
+
+.login-page .auth-card {
+    border-top: 3px solid var(--auth-accent);
+}

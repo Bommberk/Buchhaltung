@@ -32,6 +32,9 @@ $auth = new \Accounting\Service\AuthenticationService();
 if (!$routes[$route]['withoutAuth'] && (!$auth->isLoggedIn() || !isset($_COOKIE['currentUser']) || $_COOKIE['currentUser'] === '')) {
     header("Location: ./login");
     exit;
+}elseif($routes[$route]['withoutAuth'] && $auth->isLoggedIn() && isset($_COOKIE['currentUser']) && $_COOKIE['currentUser'] !== ''){
+    header("Location: ../");
+    exit;
 }
 
 // Require Controller

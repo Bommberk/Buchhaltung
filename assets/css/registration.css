@@ -1,0 +1,13 @@
+.registration-page {
+    --auth-accent: #39775d;
+    --auth-accent-dark: #2b634b;
+    background-image: radial-gradient(ellipse at 50% 0, #e4f0eb 0, var(--page-background) 62%);
+}
+
+.registration-page .auth-shell {
+    width: min(100%, 460px);
+}
+
+.registration-page .auth-card {
+    border-top: 3px solid var(--auth-accent);
+}
