@@ -48,9 +48,7 @@ class AuthenticationService
         
         if(!empty($result)){
             if(password_verify($password, $result[0]['password'])){
-                setcookie("loggedin", "true", time() + (86400 * 30), "/"); // 86400 = 1 day
-                setcookie("currentUser", $result[0]['id'], time() + (86400 * 30), "/"); // 86400 = 1 day
-                $this->notifications->successMessage("Login successful!");
+                $this->setSession($result[0]['id']);
                 return ["success" => true];
             } else {
                 return ["success" => false, "message" => "Wrong password."];
@@ -81,7 +79,7 @@ class AuthenticationService
         return isset($_COOKIE["loggedin"]) && $_COOKIE["loggedin"] === "true";
     }
 
-    private function addUser(string $username, string $password)
+    public function addUser(string $username, string $password):array
     {
         $password = password_hash($password, PASSWORD_BCRYPT);
         $id = $this->functionService->getUuidv4();
@@ -96,9 +94,17 @@ class AuthenticationService
             $stmt->execute();
         }catch(\Exception $e){
             $this->notifications->errorMessage("<strong>An error occurred during user creation.</strong><br>".$e->getMessage());
-            return;
+            return ["success" => false, "message" => "An error occurred during user creation."];
         }
         $this->notifications->successMessage("User created successfully. You can now log in.");
+        $this->setSession($id);
+        return ["success" => true];
+    }
+
+    private function setSession(string $userId):void
+    {
+        setcookie("loggedin", "true", time() + 3600, "/");
+        setcookie("currentUser", $userId, time() + 3600, "/");
     }
 
     public function getCurrentUser()

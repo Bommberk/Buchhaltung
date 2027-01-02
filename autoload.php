@@ -4,9 +4,9 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $route = basename(rtrim($path, '/'));
 
 $routes = [
-    'Buchhaltung' => ['IndexController', 'indexAction'],
-    'login' => ['LoginController', 'indexAction'],
-    'register' => ['RegistrationController', 'indexAction'],
+    'Buchhaltung' => ['IndexController', 'indexAction', 'withoutAuth' => false],
+    'login' => ['LoginController', 'indexAction', 'withoutAuth' => true],
+    'registration' => ['RegistrationController', 'indexAction', 'withoutAuth' => true],
 ];
 
 if (!isset($routes[$route])) {
@@ -24,6 +24,15 @@ require_once __DIR__ . '/view/header.php';
 
 // require notifications service
 require_once __DIR__ . '/Services/NotificationService.php';
+
+// check authentication
+require_once __DIR__ . '/Services/AuthenticationService.php';
+
+$auth = new \Accounting\Service\AuthenticationService();
+if (!$routes[$route]['withoutAuth'] && (!$auth->isLoggedIn() || !isset($_COOKIE['currentUser']) || $_COOKIE['currentUser'] === '')) {
+    header("Location: ./login");
+    exit;
+}
 
 // Require Controller
 $controllerName = $routes[$route][0];

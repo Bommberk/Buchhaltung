@@ -11,3 +11,6 @@ require_once __DIR__ . '/../autoload.php';
 
     <button type="submit">Einloggen</button>
 </form>
+
+
+<?php require_once __DIR__ . '/../view/footer.php'; ?>

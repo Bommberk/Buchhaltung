@@ -2,7 +2,6 @@
 
 namespace Accounting\Controller;
 
-require_once __DIR__ . '/../Services/AuthenticationService.php';
 use Accounting\Service\AuthenticationService;
 use Accounting\Service\NotificationService;
 
